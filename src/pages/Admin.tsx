@@ -1,3 +1,4 @@
+import { SiteSettingsAdmin } from "./SiteSettingsAdmin";
 import { useEffect, useState } from "react";
 import type { MenuItem, PriceOption } from "../types/menu";
 import { FarmShopAdmin } from "./FarmShopAdmin";
@@ -388,6 +389,7 @@ export function Admin() {
             Logg ut
           </button>
         </header>
+        <SiteSettingsAdmin />
 
         <div className="admin-publish">
           <label className="admin-publish-toggle">

@@ -242,6 +242,36 @@ export default {
   ): Promise<Response> {
     const url = new URL(request.url);
 
+    // Seasonal settings, independent of menu and farm-shop data.
+    if (url.pathname === "/api/site-settings" || url.pathname === "/api/admin/site-settings") {
+      const admin = url.pathname.startsWith("/api/admin/");
+      if (admin && (!env.SESSION_SECRET || !await isAuthenticated(request, env.SESSION_SECRET))) {
+        return json({ error: "Ikke innlogget" }, 401);
+      }
+      try {
+        if (request.method === "GET") {
+          const row = await env.DB.prepare("SELECT christmas, snowfall, decorations, photo_snow, garland, greeting FROM site_settings WHERE id = 1")
+            .first<{ christmas: number; snowfall: number; decorations: number; photo_snow: number; garland: number; greeting: number }>();
+          return json({ christmas: row?.christmas === 1, snowfall: row ? row.snowfall === 1 : true, decorations: row ? row.decorations === 1 : true, photoSnow: row ? row.photo_snow === 1 : true, garland: row ? row.garland === 1 : true, greeting: row ? row.greeting === 1 : true });
+        }
+        if (admin && request.method === "PUT") {
+          const body = await request.json<{ christmas?: boolean; snowfall?: boolean; decorations?: boolean; photoSnow?: boolean; garland?: boolean; greeting?: boolean }>().catch(() => null);
+          if (!body || typeof body.christmas !== "boolean" || typeof body.snowfall !== "boolean" || typeof body.decorations !== "boolean" || typeof body.photoSnow !== "boolean" || typeof body.garland !== "boolean" || typeof body.greeting !== "boolean") {
+            return json({ error: "Ugyldige innstillinger" }, 400);
+          }
+          await env.DB.prepare(`INSERT INTO site_settings (id, christmas, snowfall, decorations, photo_snow, garland, greeting) VALUES (1, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET christmas=excluded.christmas, snowfall=excluded.snowfall, decorations=excluded.decorations, photo_snow=excluded.photo_snow, garland=excluded.garland, greeting=excluded.greeting`)
+            .bind(Number(body.christmas), Number(body.snowfall), Number(body.decorations), Number(body.photoSnow), Number(body.garland), Number(body.greeting)).run();
+          return json({ success: true });
+        }
+        return json({ error: "Method not allowed" }, 405);
+      } catch (error) {
+        console.error("Site settings:", error);
+        return json({ error: "Kunne ikke hente eller lagre innstillinger" }, 503);
+      }
+    }
+
+
     /*
      * LOGIN
      */

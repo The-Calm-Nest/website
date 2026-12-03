@@ -7,11 +7,13 @@ export function About() {
         <h2>Om The Calm Nest</h2>
 
         <div className="about-layout">
-          <img
-            className="about-portrait"
-            src={`${base}images/70.jpg`}
-            alt="Maria fra The Calm Nest"
-          />
+          <div className="snow-photo">
+		    <img
+		  	  className="about-portrait"
+		  	  src={`${base}images/70.jpg`}
+		  	  alt="Maria fra The Calm Nest"
+		    />
+		  </div>
 
           <div className="about-copy">
             <h3>Hei, jeg heter Maria.</h3>
@@ -48,11 +50,13 @@ export function About() {
           </div>
         </div>
 
-        <img
-          className="about-detail"
-          src={`${base}images/80.jpg`}
-          alt="Hjemmelaget brød fra The Calm Nest"
-        />
+        <div className="snow-photo about-detail-wrapper">
+          <img
+            className="about-detail"
+            src={`${base}images/80.jpg`}
+            alt="Hjemmelaget brød fra The Calm Nest"
+          />
+        </div>
       </div>
     </section>
   );

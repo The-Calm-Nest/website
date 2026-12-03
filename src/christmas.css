@@ -1,0 +1,118 @@
+/* Seasonal styling: only active when explicitly enabled. */
+.christmas-snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 49; }
+.christmas-snow span { position: absolute; top: -24px; color: #fff; opacity: .96; text-shadow: -1px 0 #788b96, 1px 0 #788b96, 0 -1px #788b96, 0 1px #788b96, 0 2px 4px #52677766; animation: calm-snow linear infinite; }
+.christmas-snow span {
+  --drift: 65px;
+  --sway: -30px;
+  --spin: 120deg;
+}
+
+.christmas-snow span:nth-child(2n) {
+  --drift: -90px;
+  --sway: 40px;
+  --spin: -160deg;
+}
+
+.christmas-snow span:nth-child(3n) {
+  --drift: 120px;
+  --sway: -45px;
+  --spin: 210deg;
+}
+
+.christmas-snow span:nth-child(5n) {
+  --drift: -140px;
+  --sway: 55px;
+  --spin: -90deg;
+}
+
+.christmas-snow span:nth-child(7n) {
+  --drift: 30px;
+  --sway: -60px;
+  --spin: 45deg;
+}
+
+@keyframes calm-snow {
+  0% {
+    transform: translate3d(0, -24px, 0)
+      rotate(0deg);
+  }
+  25% {
+    transform: translate3d(var(--sway), 25vh, 0)
+      rotate(calc(var(--spin) * 0.25));
+  }
+  50% {
+    transform: translate3d(calc(var(--drift) * 0.5), 50vh, 0)
+      rotate(calc(var(--spin) * 0.5));
+  }
+  75% {
+    transform: translate3d(calc(var(--drift) + var(--sway)), 75vh, 0)
+      rotate(calc(var(--spin) * 0.75));
+  }
+  100% {
+    transform: translate3d(var(--drift), calc(100vh + 48px), 0)
+      rotate(var(--spin));
+  }
+}
+@media (prefers-reduced-motion: reduce) { .christmas-snow { display: none; } }
+@media (max-width: 760px) { .christmas-snow span:nth-child(n+13) { display: none; } }
+.christmas-photo-snow :is(.hero-image,.editorial-image,.photo-grid) { position: relative; }
+
+.christmas-decorated :is(.menu-item,.farm-products article) { border-top-color: #a6b3a0; }
+.christmas-decorated :is(.menu-section,.farm-shop,.about) h2::after { content: " ✧"; color: #8c784d; font-size: .48em; vertical-align: middle; }
+.christmas-greeting .hero .content::after { content: "God jul fra The Calm Nest"; display: block; margin-top: 1.5rem; font-family: Georgia, serif; font-style: italic; color: #52664b; }
+.christmas-admin { margin-bottom: 20px; }
+.christmas-admin h2 { margin: 0 0 14px; }
+.christmas-admin label { margin: 12px 0; }
+.christmas-admin input[type=checkbox] { width: auto; accent-color: #52664b; }
+.christmas-admin p { font-size: .85rem; color: var(--muted); }
+
+.christmas-snow[hidden] { display: none; }
+.christmas-pause { position: fixed; right: 12px; bottom: 12px; z-index: 51; border: 1px solid #a6b3a0; border-radius: 20px; padding: 6px 12px; background: #f8f4ec; color: #52664b; font-size: 12px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .christmas-pause { display: none; } }
+.christmas-decorated .hero .content { position: relative; }
+.christmas-decorated .hero .content::before { content: ""; display: block; width: 155px; height: 55px; margin-bottom: 12px; background: url("./assets/christmas-sprig.svg") left center / contain no-repeat; }
+.christmas-decorated :is(.menu-section,.farm-shop,.about) h2::after { content: ""; display: inline-block; width: 76px; height: 32px; margin-left: 12px; background: url("./assets/christmas-sprig.svg") center / contain no-repeat; }
+.christmas-garland .site-header::after { content: ""; display: block; height: 17px; background: url("./assets/christmas-garland.svg") left center / 120px 17px repeat-x; pointer-events: none; }
+
+/* Textured snow caps and dedicated curved corners. */
+.photo-grid > .snow-photo { position: relative; min-width: 0; }
+.photo-grid > .snow-photo-wide { grid-column: 1 / -1; }
+.christmas-photo-snow :is(.hero-image,.editorial-image,.snow-photo) { position: relative; overflow: visible; }
+.christmas-photo-snow :is(.hero-image,.editorial-image,.snow-photo)::after {
+  content: "";
+  position: absolute;
+  inset: -13px -3px auto;
+  height: 84px;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    url("./assets/snow-corner-left.webp") left top / 72px 84px no-repeat,
+    url("./assets/snow-corner-right.webp") right top / 72px 84px no-repeat,
+    url("./assets/snow-cap.webp") center top / calc(100% - 6px) 32px no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(54,72,85,.28));
+}
+@media (max-width: 760px) {
+  .christmas-photo-snow :is(.hero-image,.editorial-image,.snow-photo)::after {
+    inset: -10px -2px auto;
+    height: 63px;
+    background-size: 54px 63px, 54px 63px, calc(100% - 4px) 24px;
+  }
+}
+
+/* About section photo wrappers */
+.about .snow-photo {
+  min-width: 0;
+}
+
+.about .snow-photo img {
+  display: block;
+  width: 100%;
+}
+
+.about-detail-wrapper {
+  margin-top: 4rem;
+}
+
+.about-detail-wrapper .about-detail {
+  margin-top: 0;
+}

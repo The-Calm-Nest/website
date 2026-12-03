@@ -1,3 +1,4 @@
+import { ChristmasDecorations } from "./components/ChristmasDecorations";
 import { Header } from "./components/Header";
 import { Hero } from "./sections/Hero";
 import { WeeklyMenu } from "./sections/WeeklyMenu";
@@ -27,6 +28,7 @@ export default function App() {
 
   return (
     <>
+      <ChristmasDecorations />
       <Header />
 
       <main>
