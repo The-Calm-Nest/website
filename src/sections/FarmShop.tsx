@@ -77,9 +77,9 @@ export function FarmShop() {
         )}
 
         <div className="photo-grid">
-          <img src={`${base}images/100.jpg`} alt="Friske egg fra gården" />
-          <img src={`${base}images/90.jpg`} alt="Rørt honning fra gården" />
-          <img className="photo-grid-wide" src={`${base}images/60.jpg`} alt="Nybakt surdeigsbrød" />
+          <div className="snow-photo"><img src={`${base}images/100.jpg`} alt="Friske egg fra gården" /></div>
+          <div className="snow-photo"><img src={`${base}images/90.jpg`} alt="Rørt honning fra gården" /></div>
+          <div className="snow-photo snow-photo-wide"><img className="photo-grid-wide" src={`${base}images/60.jpg`} alt="Nybakt surdeigsbrød" /></div>
         </div>
       </div>
     </section>
